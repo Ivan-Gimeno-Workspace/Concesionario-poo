@@ -1,12 +1,27 @@
+import java.util.ArrayList;
+
 public class Main {
     public static void main(String[] args) {
         System.out.println("Arrancando el concesionario...");
 
-        Vehiculo primerAuto = new Vehiculo("1234-BBB", "Seat", 15000.00);
+        Concesionario miConcesionario = new Concesionario();
 
-        System.out.println("Matrícula del coche creado:" + primerAuto.getMatricula());
-        System.out.println("Marca del coche creado:" + primerAuto.getMarca());
-        System.out.println("Precio:" + primerAuto.getPrecio() + "€");
+        Coche miCoche = new Coche("1234-BBB", "Seat", 15000.0, 5);
+        Moto miMoto = new Moto("5678-CC", "Yamaha", 8000.0, false);
+
+        miConcesionario.añadirVehiculo(miCoche);
+        miConcesionario.añadirVehiculo(miMoto);
+
+        miConcesionario.listarVehiculos();
+
+        System.out.println("\n🔎 Buscando vehículo con matrícula 1234-bbb...");
+        Vehiculo encontrado = miConcesionario.buscarPorMatricula("1234-bbb");
+
+        if (encontrado!=null) {
+            System.out.println("🎯 ¡Encontrado! Es un " + encontrado.getMarca() + " que cuesta " + encontrado.getPrecio() + "€");
+        } else {
+            System.out.println("❌ Vehículo no encontrado.");
+        }
     }
 }
 
@@ -46,4 +61,33 @@ class Moto extends Vehiculo {
     }
 
     public boolean isTieneSidecar() {return tieneSidecar;}
+}
+
+class Concesionario {
+    private ArrayList<Vehiculo> listaVehiculos;
+
+    public Concesionario() {
+        this.listaVehiculos = new ArrayList<>();
+    }
+
+    public void añadirVehiculo(Vehiculo v) {
+        listaVehiculos.add(v);
+        System.out.println("✔ Vehiculo (" + v.getMarca() + ") guardado en el sistema.");
+    }
+
+    public void listarVehiculos() {
+        System.out.println("\n--- COCHES Y MOTOS EN STOCK---");
+        for (Vehiculo v : listaVehiculos) {
+            System.out.println("-Matrícula: " + v.getMatricula() + "| Marca: " + v.getMarca() + "| Precio: " + v.getPrecio() + "€");
+        }
+    }
+
+    public Vehiculo buscarPorMatricula(String matriculaBuscar) {
+        for (Vehiculo v : listaVehiculos) {
+            if (v.getMatricula().equalsIgnoreCase(matriculaBuscar)) {
+                return v;
+            }
+        }
+        return null;
+    }
 }
