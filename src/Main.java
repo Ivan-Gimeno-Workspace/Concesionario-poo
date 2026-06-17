@@ -1,4 +1,4 @@
-import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Main {
     public static void main(String[] args) {
@@ -64,30 +64,26 @@ class Moto extends Vehiculo {
 }
 
 class Concesionario {
-    private ArrayList<Vehiculo> listaVehiculos;
+    private java.util.HashMap<String, Vehiculo> listaVehiculos;
 
     public Concesionario() {
-        this.listaVehiculos = new ArrayList<>();
+        this.listaVehiculos = new java.util.HashMap<>();
     }
 
     public void añadirVehiculo(Vehiculo v) {
-        listaVehiculos.add(v);
-        System.out.println("✔ Vehiculo (" + v.getMarca() + ") guardado en el sistema.");
+        listaVehiculos.put(v.getMatricula().toUpperCase(), v);
+        System.out.println ("Vehhículo (" + v.getMarca() + ")  guardado.");
+
     }
 
     public void listarVehiculos() {
-        System.out.println("\n--- COCHES Y MOTOS EN STOCK---");
-        for (Vehiculo v : listaVehiculos) {
-            System.out.println("-Matrícula: " + v.getMatricula() + "| Marca: " + v.getMarca() + "| Precio: " + v.getPrecio() + "€");
+        System.out.println("\n--- COCHES Y MOTOS CON STOCK (CON HASHMAP) ---");
+        for (Vehiculo v : listaVehiculos.values()) {
+            System.out.println("- Matrícula: " + v.getMatricula() + " | Marca: " + v.getMarca() + " | Precio: " + v.getPrecio() + "€");
         }
     }
 
     public Vehiculo buscarPorMatricula(String matriculaBuscar) {
-        for (Vehiculo v : listaVehiculos) {
-            if (v.getMatricula().equalsIgnoreCase(matriculaBuscar)) {
-                return v;
-            }
-        }
-        return null;
+        return listaVehiculos.get(matriculaBuscar.toUpperCase());
     }
 }
